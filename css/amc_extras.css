@@ -1,0 +1,15 @@
+
+/* ---------- AMC-style additional details (report wizard) ---------- */
+.amc-extra-section { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
+.amc-extra-toggle {
+    background: none; border: none; padding: 0; margin: 0; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    color: var(--teal-700); font-size: 13px; font-weight: 700;
+}
+.amc-extra-toggle i { transition: transform .25s ease; font-size: 15px; }
+.amc-extra-toggle.open i { transform: rotate(90deg); }
+.amc-extra-toggle span { color: var(--muted); font-weight: 500; font-size: 12px; }
+.amc-extra-fields { margin-top: 14px; animation: fadeInUp .3s ease both; }
+.gps-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.gps-result { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+.gps-result.captured { color: var(--signal-green); }

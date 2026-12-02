@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Municipal Admin - Smart Civic</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/admin_dashboard.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script></head>
+<body><div class="app-shell"><aside class="sidebar"><div class="brand"><span class="brand-mark">⌾</span><span>Smart Civic<small>Municipal Corporation</small></span></div><div class="profile-mini"><span>MC</span><div><b>Municipal Admin</b><small>Corporation access</small></div></div><nav><a href="#overview" class="navitem active">▣ Dashboard</a><a href="#complaints" class="navitem">☷ Complaints</a><a href="#map" class="navitem">⌖ Hotspot Map</a><a href="#workload" class="navitem">▥ Workload & Reports</a><a href="#feedback" class="navitem">★ Citizen Feedback</a><a href="#officers" class="navitem">⚒ Officer Accounts</a><a href="#accounts" class="navitem">♙ Municipal Accounts</a></nav><div class="sidebar-foot"><a href="#" id="logoutLink">⇥ Logout</a></div></aside><div class="main-area"><div class="topbar"><div><h1>Municipal Admin Dashboard</h1><p>Citywide complaint operations and governance</p></div><span class="date-chip">▣ Municipal corporation</span></div><main class="container wide">
+<section id="overview"><div class="stat-grid" id="statGrid"><div class="stat-box"><div class="skeleton" style="width:60%;height:28px;margin-bottom:8px"></div><div class="skeleton" style="width:40%"></div></div><div class="stat-box"><div class="skeleton" style="width:60%;height:28px;margin-bottom:8px"></div><div class="skeleton" style="width:40%"></div></div><div class="stat-box"><div class="skeleton" style="width:60%;height:28px;margin-bottom:8px"></div><div class="skeleton" style="width:40%"></div></div></div></section>
+<section id="complaints" class="card admin-section"><div class="section-title"><div><h2>All Complaints</h2><p>Monitor issues reported across the city</p></div><button type="button" class="outline-btn" id="exportComplaintsBtn">Export CSV</button></div>
+<div class="admin-filter-bar">
+  <div class="table-search"><input type="text" id="searchBox" placeholder="Search by category, problem, ward, or citizen..."></div>
+  <select id="statusFilter"><option value="">All statuses</option></select>
+  <select id="wardFilter"><option value="">All wards</option></select>
+  <select id="categoryFilter"><option value="">All categories</option></select>
+  <select id="priorityFilter"><option value="">All priorities</option><option value="high">High priority</option><option value="normal">Normal</option></select>
+  <select id="slaFilter"><option value="">All SLA</option><option value="overdue">Overdue</option><option value="soon">Due within 24h</option><option value="safe">Within SLA</option></select>
+  <button type="button" class="text-btn" id="clearFiltersBtn">Clear</button>
+</div>
+<div id="complaintResultsMeta" class="results-meta"></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Category</th><th>Problem</th><th>Ward</th><th>Status</th><th>Priority</th><th>Reported by</th><th>SLA</th></tr></thead><tbody id="complaintsBody"></tbody></table></div></section>
+<section id="attention" class="card admin-section">
+  <div class="section-title"><div><h2>Needs Attention</h2><p>Cases that may require immediate administrative review</p></div></div>
+  <div id="attentionGrid" class="attention-grid"></div>
+</section>
+<section id="map" class="card admin-section"><h2>Complaint Hotspots</h2><p class="card-sub">Wards with recurring issue patterns requiring municipal attention</p><div id="mapEl"></div><div id="mapEmptyState"></div></section>
+<section id="workload" class="admin-grid"><div class="card admin-section"><h2>Municipal Workload</h2><p class="card-sub">Open cases by currently assigned municipal teams</p><canvas id="workloadChart" height="150"></canvas></div><div id="accountability" class="card admin-section"><h2>Ward Accountability</h2><p class="card-sub">Resolution rate and average turnaround time by ward</p><div class="table-wrap"><table><thead><tr><th>Ward</th><th>Total</th><th>Resolved</th><th>Avg. resolution</th></tr></thead><tbody id="wardStatsBody"></tbody></table></div></div></section>
+<section id="feedback" class="admin-grid">
+  <div class="card admin-section">
+    <div class="section-title"><div><h2>Citizen Feedback</h2><p>Poll responses and platform ratings submitted via the Support page</p></div></div>
+    <div class="stat-grid" id="feedbackStatGrid">
+      <div class="stat-box"><div class="skeleton" style="width:60%;height:28px;margin-bottom:8px"></div><div class="skeleton" style="width:40%"></div></div>
+      <div class="stat-box"><div class="skeleton" style="width:60%;height:28px;margin-bottom:8px"></div><div class="skeleton" style="width:40%"></div></div>
+    </div>
+    <h3 style="margin-top:24px; font-size:14px;">Poll Feedback — most-affected issues</h3>
+    <div class="table-wrap"><table><thead><tr><th>Issue</th><th>Responses</th><th>Share</th></tr></thead><tbody id="pollResultsBody"></tbody></table></div>
+  </div>
+  <div class="card admin-section">
+    <h2>Recent Customer Feedback</h2>
+    <p class="card-sub">Latest ratings and comments, newest first</p>
+    <div id="feedbackEntriesList" class="feedback-entries-list"></div>
+  </div>
+</section>
+<section id="officers" class="card admin-section"><div class="section-title"><div><h2>Officer Accounts</h2><p>Officers are assigned to a ward and receive complaints automatically routed there.</p></div></div><div class="admin-account-grid"><form id="officerRegisterForm" class="admin-register-form"><h3>Register Officer</h3><label>Full name</label><input id="officerName" required placeholder="Officer name"><label>Official email</label><input id="officerEmail" type="email" required placeholder="name@municipality.gov"><label>Phone number</label><input id="officerPhone" placeholder="Optional"><label>Assign to ward</label><select id="officerWard" required><option value="">Loading wards…</option></select><label>Temporary password</label><input id="officerPassword" type="password" required minlength="8" placeholder="At least 8 characters"><button type="submit" class="full-btn">Create officer account</button><div id="officerRegisterMsg"></div></form><div><h3>Registered Officers</h3><div class="table-wrap"><table><thead><tr><th>Name</th><th>Ward</th><th>Open tickets</th><th>Created</th></tr></thead><tbody id="officerAccountsBody"></tbody></table></div></div></div></section>
+<section id="accounts" class="card admin-section"><div class="section-title"><div><h2>Municipal Admin Accounts</h2><p>Only signed-in municipal administrators can create another admin account.</p></div><span class="role-chip">RESTRICTED</span></div><div class="admin-account-grid"><form id="adminRegisterForm" class="admin-register-form"><h3>Register Municipal Admin</h3><label>Full name</label><input id="adminName" required placeholder="Administrator name"><label>Official email</label><input id="adminEmail" type="email" required placeholder="name@municipality.gov"><label>Phone number</label><input id="adminPhone" placeholder="Optional"><label>Temporary password</label><input id="adminPassword" type="password" required minlength="8" placeholder="At least 8 characters"><button type="submit" class="full-btn">Create municipal admin</button><div id="adminRegisterMsg"></div></form><div><h3>Registered Municipal Admins</h3><div class="table-wrap"><table><thead><tr><th>Name</th><th>Official email</th><th>Created</th></tr></thead><tbody id="adminAccountsBody"></tbody></table></div></div></div></section>
+</main></div></div>
+<div id="complaintModal" class="admin-modal" aria-hidden="true">
+  <div class="admin-modal-backdrop" data-close-modal></div>
+  <div class="admin-modal-panel" role="dialog" aria-modal="true" aria-labelledby="complaintModalTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+    <div id="complaintModalContent"><div class="modal-loading">Loading complaint…</div></div>
+  </div>
+</div>
+<script src="js/weather.js"></script><script src="js/admin_dashboard.js"></script></body></html>

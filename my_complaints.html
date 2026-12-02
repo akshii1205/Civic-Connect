@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>My Issues - Civic Connect</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.44.0/tabler-icons.min.css"><link rel="stylesheet" href="css/style.css"></head><body class="citizen-theme">
+<script src="js/require_login.js"></script>
+
+<header class="site-header scrolled"><nav class="topnav"><a href="index.html" class="brand"><span class="brand-mark"><i class="ti ti-home"></i></span><span>Civic Connect<small>Issue reporting</small></span></a>
+<div class="nav-pill-group"><span class="nav-pill-indicator"></span><a href="index.html" class="nav-pill">Home</a><a href="report.html" class="nav-pill">Complaint registration</a><a href="reopen_complaint.html" class="nav-pill">Re-open complaint</a><a href="my_complaints.html" class="nav-pill active">Complaint status</a><a href="support.html" class="nav-pill">Support</a></div>
+<div class="header-actions"><a href="#" id="logoutLink" class="btn-signin"><i class="ti ti-logout"></i> Sign out</a></div>
+</nav></header>
+
+<main class="page-shell complaints-shell fade-in">
+  <div class="page-heading complaint-heading">
+    <div><span class="eyebrow">CITIZEN &middot; TRACK</span><h1>My issues</h1><p>Follow every ticket from report to verified fix.</p></div>
+    <a href="report.html" class="btn primary-btn"><i class="ti ti-plus"></i> Report an issue</a>
+  </div>
+  <div class="complaint-toolbar">
+    <label class="search-wrap"><i class="ti ti-search"></i> <input type="search" id="searchInput" placeholder="Search acknowledgement number, ward, or category..."></label>
+    <div class="filter-pill-row" id="filterPillRow">
+      <button type="button" class="filter-pill active" data-status="">All</button>
+      <button type="button" class="filter-pill" data-status="Reported">Open</button>
+      <button type="button" class="filter-pill" data-status="In Progress">In progress</button>
+      <button type="button" class="filter-pill" data-status="Resolved">Resolved</button>
+    </div>
+  </div>
+  <div id="complaintsList"></div>
+</main>
+<script src="js/site_footer.js"></script><script src="js/site_header.js"></script>
+<script src="js/my_complaints.js"></script></body></html>

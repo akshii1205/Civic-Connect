@@ -1,0 +1,69 @@
+Civic Connect online-data plan (verified 2026-09-22)
+
+1. Road_Damage_Pothole
+   - RAD / Road Anomaly Detection (India): https://www.kaggle.com/datasets/rohitsuresh15/radroad-anomaly-detection
+   - Pothole Detection Dataset: https://www.kaggle.com/datasets/atulyakumar98/pothole-detection-dataset
+
+2. Garbage_Waste
+   - Civic-issues: https://universe.roboflow.com/civictrackerai/civic-issues-6qw5e
+   - Garbage Classification: https://www.kaggle.com/datasets/hassnainzaidi/garbage-classification
+
+3. Streetlight
+   - Public Streetlights: https://zenodo.org/records/6046759
+   - Indian Urban Streetlight dataset/project: https://github.com/Team16Project/Street-Light-Dataset/
+
+4. Water_Supply
+   - Civic-issues (water_leak): https://universe.roboflow.com/civictrackerai/civic-issues-6qw5e
+   - Water Leak Detection: https://universe.roboflow.com/graduation-project-ig3c1/water-leak-detection-owelg/dataset/1
+
+5. Drainage
+   - Storm Drain Model: https://universe.roboflow.com/new-workspace-zyqyt/storm-drain-model/dataset/1
+   - civic_issues_v1 (open_drain): https://universe.roboflow.com/abhay-tko6t/civic_issues_v1-dc7ae
+
+6. Public_Property_Damage
+   - civic_issues_v1: https://universe.roboflow.com/abhay-tko6t/civic_issues_v1-dc7ae
+   - CIVIC ISSUES 43k: https://universe.roboflow.com/vedas-workspace/civic-issues-lroee-8q0gz
+
+7. Stray_Animals
+   - Stray Animal: https://universe.roboflow.com/stray-animal/stray_animal
+
+8. Encroachment
+   - FootpathVision: https://data.mendeley.com/datasets/szkhrh8dc8/1
+
+9. Sewerage
+   - Sewer-ML: https://vap.aau.dk/sewer-ml/
+   - Access may require the dataset request form.
+
+10. Tree_Garden
+   - Urban Tree Canopy: https://zenodo.org/records/10246449
+   - Civic-issues (fallen_tree): https://universe.roboflow.com/civictrackerai/civic-issues-6qw5e
+
+11. Traffic_Signal
+   - Traffic Light Detection Dataset: https://www.kaggle.com/datasets/wjybuqi/traffic-light-detection-dataset
+
+12. Public_Toilet
+   - Wikimedia public toilets: https://commons.wikimedia.org/wiki/Category:Public_toilets
+   - Open Images V7: https://storage.googleapis.com/openimages/web/download_v7.html
+
+13. Mosquito_Vector
+   - Mosquito Dataset: https://www.kaggle.com/datasets/masud1901/mosquito-dataset-for-classification-cnn
+   - Aedes Mosquitoes: https://www.kaggle.com/datasets/pradeepisawasan/aedes-mosquitos
+
+14. Parking
+   - CNRPark+EXT: https://cnrpark.it/
+
+15. Other_Civic
+   - Use selected images from the above civic datasets plus Open Images V7:
+     https://storage.googleapis.com/openimages/web/download_v7.html
+
+16. No_Civic_Issue (critical)
+   - Use normal/good road images from the Pothole Detection dataset.
+   - Use clear footpath images from FootpathVision.
+   - Use normal/non-defective images from Sewer-ML where licensing/access permits.
+   - Add normal-scene images from Open Images V7.
+   - Do NOT put normal streetlights into Streetlight; put them here.
+
+Important:
+- These are third-party datasets. The project ZIP intentionally does not redistribute their image files.
+- Check each dataset's license/terms before downloading and using it.
+- Roboflow pages above currently show CC BY 4.0 for the cited civic datasets.

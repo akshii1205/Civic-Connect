@@ -1,0 +1,29 @@
+CIVIC CONNECT - 6-CLASS AI
+
+This project is configured to use the trained 6-class MobileNetV3 model:
+ml_service/models/civic_connect_6class_mobilenet.pt
+
+Expected model classes:
+- Garbage_Waste
+- No_Civic_Issue
+- Parking
+- Public_Property_Damage
+- Road_Damage_Pothole
+- Streetlight
+
+Category mappings:
+- Road_Damage_Pothole -> Road / Pothole
+- Garbage_Waste -> Garbage / Waste
+- Streetlight -> Streetlight
+- Public_Property_Damage -> Public Property Damage
+- Parking -> Parking
+
+After replacing the old project folder in XAMPP:
+1. Make sure the file above exists in ml_service/models/.
+2. Start the Flask service from ml_service.
+3. Open http://127.0.0.1:5000/health
+4. The response must show model_loaded=true and all six classes above.
+5. Then test a parking image and a pothole image from the Civic Connect report page.
+
+The older model files are retained as backups but are not used by app.py.
+No database re-import is required for this AI model switch.

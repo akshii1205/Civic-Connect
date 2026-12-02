@@ -1,0 +1,27 @@
+Model choice
+------------
+MobileNetV3-Large is used for transfer learning because it is much lighter
+than a large vision transformer and is suitable for a local Flask service.
+
+Data strategy
+-------------
+The sources are heterogeneous: some are classification datasets and some
+are object-detection datasets. For this package, the downloaded images are
+converted to a unified folder classification dataset. For object-detection
+datasets, this means the image is treated as belonging to the civic issue
+represented by its annotations; mixed-label images should be reviewed or
+omitted rather than blindly copied.
+
+Evaluation
+----------
+The training script prints a classification report and confusion matrix.
+Do not report training accuracy as the real-world accuracy. Test images
+must remain separate from training images.
+
+Expected limitation
+-------------------
+Online datasets come from different countries, cameras, weather and
+labeling standards. This means the model may still perform differently on
+real Civic Connect uploads. The normal/no-issue class and confidence
+rejection reduce forced false positives, but they do not guarantee perfect
+classification.

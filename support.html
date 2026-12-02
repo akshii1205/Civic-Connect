@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support - Civic Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.44.0/tabler-icons.min.css"><link rel="stylesheet" href="css/style.css">
+</head><body class="citizen-theme">
+
+<header class="site-header"><nav class="topnav"><a href="index.html" class="brand"><span class="brand-mark"><i class="ti ti-home"></i></span><span>Civic Connect<small>Issue reporting</small></span></a>
+<div class="nav-pill-group"><span class="nav-pill-indicator"></span><a href="index.html" class="nav-pill">Home</a><a href="report.html" class="nav-pill">Complaint registration</a><a href="reopen_complaint.html" class="nav-pill">Re-open complaint</a><a href="my_complaints.html" class="nav-pill">Complaint status</a><a href="support.html" class="nav-pill active">Support</a></div>
+<div class="header-actions">
+  <div class="login-dropdown">
+    <button type="button" class="btn-signin login-dropdown-toggle" id="loginDropdownToggle">Sign in <i class="ti ti-chevron-down"></i></button>
+    <div class="login-dropdown-menu" id="loginDropdownMenu">
+      <a href="login.html"><span class="ldm-icon citizen"><i class="ti ti-user"></i></span><span><b>Citizen Login</b><small>Report and track your complaints</small></span></a>
+      <a href="officer_login.html"><span class="ldm-icon officer"><i class="ti ti-tool"></i></span><span><b>Officer Login</b><small>Manage your ward's queue</small></span></a>
+      <a href="admin_login.html"><span class="ldm-icon admin"><i class="ti ti-shield-lock"></i></span><span><b>Admin Login</b><small>Corporation dashboard access</small></span></a>
+    </div>
+  </div>
+</div>
+</nav></header>
+
+<main class="page-shell fade-in" style="max-width:1040px;">
+  <div class="page-heading">
+    <span class="eyebrow">SUPPORT</span>
+    <h1>We're here to help</h1>
+    <p>Feedback, ratings, and ways to reach the municipal corporation directly.</p>
+  </div>
+
+  <div class="support-grid">
+    <section class="card support-card">
+      <div class="support-card-icon"><i class="ti ti-message-star"></i></div>
+      <h2>Poll Feedback</h2>
+      <p class="pane-sub">A quick 1-question pulse check — help us understand what matters most to citizens this month.</p>
+      <form id="pollForm">
+        <label>Which civic issue affects you the most right now? <em>*</em></label>
+        <select id="pollTopic" required>
+          <option value="">-- Select --</option>
+          <option>Road / Pothole</option>
+          <option>Garbage / Waste</option>
+          <option>Streetlight</option>
+          <option>Water Supply</option>
+          <option>Drainage</option>
+          <option>Public Property Damage</option>
+          <option>Stray Animals</option>
+          <option>Encroachment</option>
+          <option>Sewerage</option>
+          <option>Tree / Garden</option>
+          <option>Traffic Signal</option>
+          <option>Public Toilet</option>
+          <option>Mosquito / Vector Control</option>
+          <option>Parking</option>
+          <option>Other Civic Services</option>
+        </select>
+        <button type="submit" class="full-btn"><span class="btn-label"><i class="ti ti-send"></i> Submit Poll Response</span></button>
+        <div id="pollMsg"></div>
+      </form>
+    </section>
+
+    <section class="card support-card">
+      <div class="support-card-icon green"><i class="ti ti-star"></i></div>
+      <h2>Customer Feedback</h2>
+      <p class="pane-sub">Rate your overall experience using Civic Connect.</p>
+      <form id="feedbackForm">
+        <label>Your rating <em>*</em></label>
+        <div class="star-row" id="starRow">
+          <i class="ti ti-star" data-val="1"></i><i class="ti ti-star" data-val="2"></i><i class="ti ti-star" data-val="3"></i><i class="ti ti-star" data-val="4"></i><i class="ti ti-star" data-val="5"></i>
+        </div>
+        <input type="hidden" id="ratingValue" required>
+        <label>Comments <span class="opt">(Optional)</span></label>
+        <textarea id="feedbackComment" placeholder="Tell us what's working, or what isn't"></textarea>
+        <button type="submit" class="full-btn secondary"><span class="btn-label"><i class="ti ti-send"></i> Submit Feedback</span></button>
+        <div id="feedbackMsg"></div>
+      </form>
+    </section>
+  </div>
+
+  <section class="card support-contact-card">
+    <h2 class="pane-title">Contact the Municipal Corporation</h2>
+    <div class="contact-grid">
+      <a href="tel:155303" class="contact-item"><span class="contact-icon"><i class="ti ti-phone"></i></span><div><b>Helpline</b><small>155303 (Toll-free)</small></div></a>
+      <a href="mailto:ccrs@civicconnect.gov.in" class="contact-item"><span class="contact-icon"><i class="ti ti-mail"></i></span><div><b>Email</b><small>ccrs@civicconnect.gov.in</small></div></a>
+      <a href="https://wa.me/910000000000" target="_blank" class="contact-item"><span class="contact-icon"><i class="ti ti-brand-whatsapp"></i></span><div><b>WhatsApp</b><small>+91 00000 00000</small></div></a>
+      <div class="contact-item"><span class="contact-icon"><i class="ti ti-map-pin"></i></span><div><b>Office</b><small>Municipal Corporation HQ, City Center</small></div></div>
+    </div>
+  </section>
+
+  <section class="card support-faq-card">
+    <h2 class="pane-title">Frequently asked</h2>
+    <details><summary>How long does it take to resolve a complaint?</summary><p>Most complaints are resolved within 4-15 days depending on category, tracked via the SLA on your ticket timeline.</p></details>
+    <details><summary>Can I edit a complaint after submitting it?</summary><p>Not directly, but you can add updates via the Re-open complaint flow if it was closed prematurely, or contact support.</p></details>
+    <details><summary>What happens if my complaint duplicates an existing one?</summary><p>It's automatically merged with the existing open ticket in your ward and bumps its priority, instead of creating a new one.</p></details>
+  </section>
+</main>
+
+<script src="js/site_header.js"></script>
+<script src="js/support.js"></script>
+</body></html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civic Connect - Issue reporting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.44.0/tabler-icons.min.css"><link rel="stylesheet" href="css/style.css">
+</head><body class="citizen-theme">
+
+<header class="site-header"><nav class="topnav"><a href="index.html" class="brand"><span class="brand-mark"><i class="ti ti-home"></i></span><span>Civic Connect<small>Issue reporting</small></span></a>
+<div class="nav-pill-group"><span class="nav-pill-indicator"></span><a href="index.html" class="nav-pill active">Home</a><a href="report.html" class="nav-pill">Complaint registration</a><a href="reopen_complaint.html" class="nav-pill">Re-open complaint</a><a href="my_complaints.html" class="nav-pill">Complaint status</a><a href="support.html" class="nav-pill">Support</a></div>
+<div class="header-actions">
+  <div class="login-dropdown">
+    <button type="button" class="btn-signin login-dropdown-toggle" id="loginDropdownToggle">Sign in <i class="ti ti-chevron-down"></i></button>
+    <div class="login-dropdown-menu" id="loginDropdownMenu">
+      <a href="login.html"><span class="ldm-icon citizen"><i class="ti ti-user"></i></span><span><b>Citizen Login</b><small>Report and track your complaints</small></span></a>
+      <a href="officer_login.html"><span class="ldm-icon officer"><i class="ti ti-tool"></i></span><span><b>Officer Login</b><small>Manage your ward's queue</small></span></a>
+      <a href="admin_login.html"><span class="ldm-icon admin"><i class="ti ti-shield-lock"></i></span><span><b>Admin Login</b><small>Corporation dashboard access</small></span></a>
+    </div>
+  </div>
+</div>
+</nav></header>
+
+<main>
+<section class="hero-split fade-in">
+  <div class="hero-copy">
+    <span class="eyebrow">YOUR CITY, YOUR SIGNAL</span>
+    <h1>Spot a problem.<br><span class="accent">See it fixed.</span></h1>
+    <p>Report potholes, streetlights, waste, and water issues in minutes. Track every ticket from photo to resolution — with AI assist and ward officers on the other end.</p>
+    <div class="hero-actions-row">
+      <a href="report.html" class="btn primary-btn"><i class="ti ti-plus"></i> Report an issue</a>
+      <a href="my_complaints.html" id="viewComplaintsBtn" class="btn ghost-btn">Track my tickets</a>
+    </div>
+  </div>
+  <div class="hero-case-card">
+    <div class="case-top"><span class="case-id"><i class="ti ti-circle-filled"></i> Case W12-RD-0841</span><span class="case-status">In Progress</span></div>
+    <div class="case-step done"><span class="dot"><i class="ti ti-check" aria-hidden="true"></i></span> Photo received &amp; geotagged</div>
+    <div class="case-step done"><span class="dot"><i class="ti ti-sparkles" aria-hidden="true"></i></span> AI Category: Road damage (96% accuracy)</div>
+    <div class="case-step active"><span class="dot">3</span> Officer assigned: Ward 12 Team</div>
+    <div class="case-step todo"><span class="dot">4</span> Resolve &amp; verify with after-photo</div>
+    <div class="case-footer"><span><i class="ti ti-clock"></i> Avg. turnaround: 4.2 days</span><b>Ward 12 &bull; South Zone</b></div>
+  </div>
+</section>
+
+<section class="stat-strip fade-in">
+  <div class="stat-box"><small>OPEN ISSUES</small><b>128</b><span class="stat-sub">Across all wards &middot; demo data</span></div>
+  <div class="stat-box"><small>IN PROGRESS</small><b>47</b><span class="stat-sub">Assigned to field teams</span></div>
+  <div class="stat-box"><small>RESOLVED &middot; 30D</small><b>312</b><span class="stat-sub">Citizen-confirmed</span></div>
+  <div class="stat-box"><small>HOTSPOT WARDS</small><b>W07 &middot; W12</b><span class="stat-sub">Needs attention this week</span></div>
+</section>
+
+<section class="how-it-works-band fade-in"><div class="inner">
+  <span class="eyebrow">HOW IT WORKS</span>
+  <h2>From sidewalk to closed ticket</h2>
+  <div class="how-grid">
+    <div class="how-card"><span class="step-num">01</span><b>Report</b><p>Snap a photo, pick your ward, describe the issue. AI suggests the category.</p></div>
+    <div class="how-card"><span class="step-num">02</span><b>Route</b><p>We check for duplicates and assign the right municipal officer automatically.</p></div>
+    <div class="how-card"><span class="step-num">03</span><b>Track</b><p>Follow a live timeline — reported, assigned, in progress, resolved.</p></div>
+    <div class="how-card"><span class="step-num">04</span><b>Verify</b><p>Officers upload an after photo. You confirm — or flag if it's not fixed.</p></div>
+  </div>
+</div></section>
+
+<section class="workspaces-section fade-in">
+  <span class="eyebrow">WORKSPACES</span>
+  <h2>Choose how you connect</h2>
+  <p>Citizens report and follow up. Municipal staff triage, assign, and close the loop.</p>
+  <div class="workspace-grid">
+    <div class="workspace-card citizen"><span class="ws-icon"><i class="ti ti-user"></i></span><h3>Citizen</h3><p>Report issues, attach evidence, and track every ticket until you confirm it's done.</p><a href="login.html" class="ws-link">Open citizen app <i class="ti ti-arrow-right"></i></a></div>
+    <div class="workspace-card staff"><span class="ws-icon"><i class="ti ti-briefcase"></i></span><h3>Municipal staff</h3><p>Queue by ward, update status, upload resolution photos, and watch hotspot patterns.</p><a href="admin_login.html" class="ws-link">Open resolve desk <i class="ti ti-arrow-right"></i></a></div>
+  </div>
+</section>
+
+<p class="site-footer-note">Civic Connect &middot; Smart civic issue reporting and resolution  </p>
+</main>
+<script src="js/site_footer.js"></script><script src="js/site_header.js"></script>
+<script src="js/auth.js"></script>
+</body></html>

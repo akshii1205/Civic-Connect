@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Officer Dashboard - Smart Civic</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.44.0/tabler-icons.min.css"><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div class="app-shell"><aside class="sidebar"><div class="brand"><span class="brand-mark">⌾</span><span>Smart Civic<small>Officer Console</small></span></div><div class="profile-mini"><span>OF</span><div><b id="officerNameLabel">Officer</b><small>Field officer</small></div></div><nav><a href="#assignments" class="navitem active"><i class="ti ti-clipboard-list"></i> My Assignments</a></nav><div class="sidebar-foot"><a href="#" id="logoutLink"><i class="ti ti-logout"></i> Logout</a></div></aside>
+<div class="main-area"><div class="topbar"><div><h1>My Assignments</h1><p>Complaints routed to you for resolution</p></div><span class="role-chip">OFFICER</span></div>
+<main class="container wide">
+<section id="assignments">
+  <div class="complaint-toolbar" style="margin-bottom:18px;">
+    <label class="search-wrap"><i class="ti ti-search"></i> <input type="search" id="searchInput" placeholder="Search by ticket or category..."></label>
+    <div class="filter-pill-row" id="filterPillRow">
+      <button type="button" class="filter-pill active" data-status="">All</button>
+      <button type="button" class="filter-pill" data-status="Assigned">New</button>
+      <button type="button" class="filter-pill" data-status="In Progress">In progress</button>
+      <button type="button" class="filter-pill" data-status="Flagged">Needs review</button>
+    </div>
+  </div>
+  <div id="complaintsList"></div>
+</section>
+</main></div></div>
+<div id="complaintDetailModal" class="officer-modal" aria-hidden="true">
+  <div class="officer-modal-backdrop" data-close-detail></div>
+  <div class="officer-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="officer-modal-head">
+      <div>
+        <span class="ticket-id" id="detailModalId">Complaint</span>
+        <h2 id="detailModalTitle">Complaint Details</h2>
+      </div>
+      <button type="button" class="officer-modal-close" data-close-detail aria-label="Close"><i class="ti ti-x"></i></button>
+    </div>
+    <div id="detailModalBody" class="officer-modal-body">
+      <div class="detail-loading"><span class="spinner"></span> Loading complaint details...</div>
+    </div>
+  </div>
+</div>
+<script src="js/weather.js"></script><script src="js/officer_dashboard.js"></script></body></html>

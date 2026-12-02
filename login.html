@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sign In - Civic Connect</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.44.0/tabler-icons.min.css"><link rel="stylesheet" href="css/style.css"></head>
+<body class="auth-page citizen-theme"><script>location.replace('index.html?login=citizen' + (new URLSearchParams(location.search).get('redirect') ? '&redirect=' + encodeURIComponent(new URLSearchParams(location.search).get('redirect')) : ''));</script>
+<header class="site-header"><nav class="topnav"><a href="index.html" class="brand"><span class="brand-mark"><i class="ti ti-home"></i></span><span>Civic Connect<small>Issue reporting</small></span></a><div class="nav-pill-group"><span class="nav-pill-indicator"></span><a href="index.html" class="nav-pill">Home</a></div><div class="header-actions"></div></nav></header>
+<main class="auth-shell"><section class="auth-card fade-in">
+<span class="auth-icon"><i class="ti ti-user-circle"></i></span>
+<span class="eyebrow">Citizen access</span>
+<h1>Welcome</h1>
+<p>Sign in to report an issue or track your complaints.</p>
+<div id="redirectNote"></div>
+<form id="loginForm">
+<label>Email address</label>
+<div class="input-icon-wrap"><i class="ti ti-mail"></i><input type="email" id="loginEmail" required placeholder="you@example.com"></div>
+<label>Password</label>
+<div class="input-icon-wrap"><i class="ti ti-lock"></i><input type="password" id="loginPassword" required placeholder="••••••••"></div>
+<button type="submit" id="loginSubmitBtn" class="full-btn"><span class="btn-label">Sign in</span></button>
+<div id="loginMsg"></div>
+</form>
+<p class="auth-switch">Don't have an account? <a href="register.html">Create one</a></p>
+<a href="index.html" class="back-link"><i class="ti ti-arrow-left"></i> Back to home</a>
+</section></main>
+<script src="js/site_header.js"></script>
+<script src="js/login.js"></script></body></html>

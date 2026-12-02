@@ -1,0 +1,11 @@
+Flask==3.0.3
+Pillow==10.4.0
+numpy==1.26.4
+scikit-learn==1.5.2
+matplotlib==3.9.2
+torch
+torchvision
+
+# Only needed for the zero-shot backend (app_zero_shot.py / zero_shot_classify.py).
+# Not needed to run the trained MobileNet backend (app.py).
+open_clip_torch

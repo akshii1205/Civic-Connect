@@ -1,0 +1,20 @@
+{
+  "classes": [
+    "Road_Damage_Pothole",
+    "Garbage_Waste",
+    "Streetlight",
+    "Water_Supply",
+    "Drainage",
+    "Public_Property_Damage",
+    "Stray_Animals",
+    "Encroachment",
+    "Sewerage",
+    "Tree_Garden",
+    "Traffic_Signal",
+    "Public_Toilet",
+    "Mosquito_Vector",
+    "Parking",
+    "Other_Civic",
+    "No_Civic_Issue"
+  ]
+}

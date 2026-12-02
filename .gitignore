@@ -1,0 +1,28 @@
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+
+# Database credentials
+php/config.php
+
+# ML model binaries
+ml_service/models/*.pt
+
+# Dependencies
+vendor/
+node_modules/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+notifications_log.txt
+
+# Uploaded user data
+uploads/*
+!uploads/.gitkeep
+
+# System files
+.DS_Store
+Thumbs.db

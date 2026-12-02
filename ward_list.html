@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zone wise Ward List - Civic Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.44.0/tabler-icons.min.css"><link rel="stylesheet" href="css/style.css">
+</head><body class="citizen-theme">
+
+<header class="site-header"><nav class="topnav"><a href="index.html" class="brand"><span class="brand-mark"><i class="ti ti-home"></i></span><span>Civic Connect<small>Issue reporting</small></span></a>
+<div class="nav-pill-group"><span class="nav-pill-indicator"></span><a href="index.html" class="nav-pill">Home</a><a href="report.html" class="nav-pill">Complaint registration</a><a href="reopen_complaint.html" class="nav-pill">Re-open complaint</a><a href="my_complaints.html" class="nav-pill">Complaint status</a><a href="support.html" class="nav-pill">Support</a></div>
+<div class="header-actions">
+  <div class="login-dropdown">
+    <button type="button" class="btn-signin login-dropdown-toggle" id="loginDropdownToggle">Sign in <i class="ti ti-chevron-down"></i></button>
+    <div class="login-dropdown-menu" id="loginDropdownMenu">
+      <a href="login.html"><span class="ldm-icon citizen"><i class="ti ti-user"></i></span><span><b>Citizen Login</b><small>Report and track your complaints</small></span></a>
+      <a href="officer_login.html"><span class="ldm-icon officer"><i class="ti ti-tool"></i></span><span><b>Officer Login</b><small>Manage your ward's queue</small></span></a>
+      <a href="admin_login.html"><span class="ldm-icon admin"><i class="ti ti-shield-lock"></i></span><span><b>Admin Login</b><small>Corporation dashboard access</small></span></a>
+    </div>
+  </div>
+</div>
+</nav></header>
+
+<main class="page-shell fade-in" style="max-width:1040px;">
+  <div class="page-heading">
+    <span class="eyebrow">SUPPORT &middot; ZONE WISE WARD LIST</span>
+    <h1>Administrative Ward Index</h1>
+    <p>Explore municipal zones and their mapped wards.</p>
+  </div>
+
+  <div class="wardlist-stat-strip">
+    <div class="stat-box"><b id="totalZonesStat">—</b><small>Total Zones</small></div>
+    <div class="stat-box"><b id="totalWardsStat">—</b><small>Mapped Wards</small></div>
+  </div>
+
+  <label class="search-wrap wardlist-search"><i class="ti ti-search"></i> <input type="search" id="wardSearchInput" placeholder="Search by ward or zone name..."></label>
+
+  <div class="wardlist-tabs" id="zoneTabs"></div>
+  <div id="zoneSections"></div>
+  <p id="wardNoResults" class="wardlist-no-results" style="display:none;">We couldn't find matches. No wards or zones were found matching your current search term.</p>
+</main>
+
+<script src="js/site_header.js"></script>
+<script src="js/ward_list.js"></script>
+<script src="js/site_footer.js"></script>
+</body></html>

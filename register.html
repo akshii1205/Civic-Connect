@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Create Account - Civic Connect</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.44.0/tabler-icons.min.css"><link rel="stylesheet" href="css/style.css"></head>
+<body class="auth-page citizen-theme">
+<header class="site-header"><nav class="topnav"><a href="index.html" class="brand"><span class="brand-mark"><i class="ti ti-home"></i></span><span>Civic Connect<small>Issue reporting</small></span></a><div class="nav-pill-group"><span class="nav-pill-indicator"></span><a href="index.html" class="nav-pill">Home</a></div><div class="header-actions"></div></nav></header>
+<main class="auth-shell"><section class="auth-card fade-in">
+<span class="auth-icon"><i class="ti ti-user-plus"></i></span>
+<span class="eyebrow">Citizen access</span>
+<h1>Create an account</h1>
+<p>Join your local civic community to report and track issues.</p>
+<form id="registerForm">
+<label>Full name</label>
+<div class="input-icon-wrap"><i class="ti ti-user"></i><input type="text" id="regName" required placeholder="Your name"></div>
+<label>Email address</label>
+<div class="input-icon-wrap"><i class="ti ti-mail"></i><input type="email" id="regEmail" required placeholder="you@example.com"></div>
+<label>Phone number</label>
+<div class="input-icon-wrap"><i class="ti ti-phone"></i><input type="text" id="regPhone" placeholder="98765 43210"></div>
+<label>Password</label>
+<div class="input-icon-wrap"><i class="ti ti-lock"></i><input type="password" id="regPassword" required placeholder="Choose a password"></div>
+<button type="submit" id="registerSubmitBtn" class="full-btn"><span class="btn-label">Create account</span></button>
+<div id="registerMsg"></div>
+</form>
+<p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+<a href="index.html" class="back-link"><i class="ti ti-arrow-left"></i> Back to home</a>
+</section></main>
+<script src="js/site_header.js"></script>
+<script src="js/register.js"></script></body></html>

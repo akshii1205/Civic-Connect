@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Report an Issue - Civic Connect</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.44.0/tabler-icons.min.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/amc_extras.css"></head><body class="citizen-theme">
+<script src="js/require_login.js"></script>
+
+<header class="site-header scrolled"><nav class="topnav"><a href="index.html" class="brand"><span class="brand-mark"><i class="ti ti-home"></i></span><span>Civic Connect<small>Issue reporting</small></span></a>
+<div class="nav-pill-group"><span class="nav-pill-indicator"></span><a href="index.html" class="nav-pill">Home</a><a href="report.html" class="nav-pill active">Complaint registration</a><a href="reopen_complaint.html" class="nav-pill">Re-open complaint</a><a href="my_complaints.html" class="nav-pill">Complaint status</a><a href="support.html" class="nav-pill">Support</a></div>
+<div class="header-actions"><a href="#" id="logoutLink" class="btn-signin"><i class="ti ti-logout"></i> Sign out</a></div>
+</nav></header>
+
+<main class="page-shell report-shell fade-in">
+  <div class="page-heading report-header-block">
+    <span class="eyebrow">CITIZEN &middot; REPORT</span>
+    <h1>Report an issue</h1>
+    <p>Register a complaint, receive an acknowledgement number, and follow every handoff to closure.</p>
+  </div>
+
+  <div class="registration-mode-switch" role="tablist" aria-label="Complaint registration mode">
+    <button type="button" id="normalModeBtn" class="registration-mode-btn active" data-mode="normal"><i class="ti ti-edit"></i> Normal Registration</button>
+    <button type="button" id="imageModeBtn" class="registration-mode-btn" data-mode="image"><i class="ti ti-photo"></i> Image Processing</button>
+  </div>
+
+  <div class="amc-connect-strip card">
+    <div><strong>AMC Connect Center</strong><span>Available 24/7 across every channel</span></div>
+    <a href="tel:155303"><i class="ti ti-phone"></i><b>155303</b><small>Call center</small></a>
+    <a href="https://wa.me/917567855303" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><b>WhatsApp</b><small>+91 75678 55303</small></a>
+    <a href="mailto:civicconnect@gmail.com"><i class="ti ti-mail"></i><b>Email</b><small>CCRS support</small></a>
+  </div>
+
+  <div class="wizard-steps">
+    <span class="wizard-step-pill active" id="stepPill-1"><span class="num">1</span> Photo</span>
+    <span class="wizard-step-pill" id="stepPill-2"><span class="num">2</span> Details</span>
+    <span class="wizard-step-pill" id="stepPill-3"><span class="num">3</span> Review</span>
+  </div>
+
+  <form id="complaintForm" enctype="multipart/form-data" class="report-layout">
+    <input type="hidden" id="registrationMode" value="normal">
+    <section class="card report-form-card">
+
+      <!-- Step 1: Photo -->
+      <div class="wizard-pane image-processing-pane" id="pane-1">
+        <h2 style="font-size:16px; margin-bottom:4px;">Add evidence</h2>
+        <p style="color:var(--muted); font-size:12.5px; margin-bottom:16px;">A clear photo helps AI classify and officers verify later.</p>
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-icon"><i class="ti ti-cloud-upload"></i></div>
+          <div id="uploadText"><strong>Drop a photo here</strong></div>
+          <div class="upload-hint">PNG or JPG &middot; max 10 MB</div>
+          <input type="file" id="photo" accept="image/*" style="display:none">
+        </div>
+        <img id="preview" style="display:none; max-width:100%; border-radius:10px; margin-top:14px">
+
+        <button type="button" id="processAiBtn" class="secondary" style="display:none; margin-top:14px;">
+          <span class="btn-label"><i class="ti ti-sparkles"></i> Process with AI</span>
+        </button>
+        <div id="aiSuggestBox"></div>
+
+        <div class="wizard-nav-row"><span></span><button type="button" class="full-btn" style="width:auto;" onclick="goToStep(2)">Continue <i class="ti ti-arrow-right"></i></button></div>
+      </div>
+
+      <!-- Step 2: Details -->
+      <div class="wizard-pane" id="pane-2">
+        <h2 style="font-size:16px; margin-bottom:4px;">What &amp; where</h2>
+        <p style="color:var(--muted); font-size:12.5px; margin-bottom:16px;">Pick a category, ward, and describe what you see.</p>
+        <div id="lowConfidenceNotice"></div>
+        <label>Category <em>*</em></label>
+        <div class="category-grid" id="categoryGrid">
+          <div class="category-option" data-cat-name="Road / Pothole"><i class="ti ti-road"></i><b>Road / pothole</b><small>Potholes, cracks</small></div>
+          <div class="category-option" data-cat-name="Garbage / Waste"><i class="ti ti-trash"></i><b>Garbage / waste</b><small>Dumping, bins</small></div>
+          <div class="category-option" data-cat-name="Streetlight"><i class="ti ti-bulb"></i><b>Streetlight</b><small>Outages, poles</small></div>
+          <div class="category-option" data-cat-name="Water Supply"><i class="ti ti-droplet"></i><b>Water supply</b><small>Leaks, shortage</small></div>
+          <div class="category-option" data-cat-name="Drainage"><i class="ti ti-waves"></i><b>Drainage</b><small>Flooding, blockage</small></div>
+          <div class="category-option" data-cat-name="Public Property Damage"><i class="ti ti-building-community"></i><b>Public property</b><small>Damage, parks</small></div>
+          <div class="category-option" data-cat-name="Stray Animals"><i class="ti ti-paw"></i><b>Stray animals</b><small>Dogs, cattle</small></div>
+          <div class="category-option" data-cat-name="Encroachment"><i class="ti ti-building-store"></i><b>Encroachment</b><small>Roads, footpaths</small></div>
+          <div class="category-option" data-cat-name="Sewerage"><svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><b>Sewerage</b><small>Blockage, leakage</small></div>
+          <div class="category-option" data-cat-name="Tree / Garden"><i class="ti ti-trees"></i><b>Tree / garden</b><small>Pruning, parks</small></div>
+          <div class="category-option" data-cat-name="Traffic Signal"><i class="ti ti-traffic-lights"></i><b>Traffic signal</b><small>Signals, signs</small></div>
+          <div class="category-option" data-cat-name="Public Toilet"><i class="ti ti-building-community"></i><b>Public toilet</b><small>Cleaning, water</small></div>
+          <div class="category-option" data-cat-name="Mosquito / Vector Control"><i class="ti ti-bug"></i><b>Vector control</b><small>Mosquito, fogging</small></div>
+          <div class="category-option" data-cat-name="Parking"><i class="ti ti-parking"></i><b>Parking</b><small>Illegal parking</small></div>
+          <div class="category-option" data-cat-name="Other Civic Services"><i class="ti ti-dots"></i><b>Other services</b><small>Tell us more</small></div>
+        </div>
+        <select id="categorySelect" style="display:none"></select>
+        <label>Problem / service <em>*</em></label>
+        <select id="problemSelect" required><option value="">Select a problem</option></select>
+
+        <div class="form-grid">
+          <div><label>Zone <em>*</em></label><select id="zoneSelect" required><option>Loading zones…</option></select></div>
+          <div><label>Ward <em>*</em></label><select id="wardSelect" required><option>Loading wards…</option></select></div>
+        </div>
+        <label>Description <em>*</em></label>
+        <textarea id="description" required placeholder="What's wrong, roughly where, and how long it's been like this?"></textarea>
+
+        <div id="normalUploadSection">
+          <label>Photo <span class="opt">(Optional — no AI processing)</span></label>
+          <div class="upload-zone" id="normalUploadZone">
+            <div class="upload-icon"><i class="ti ti-cloud-upload"></i></div>
+            <div id="normalUploadText"><strong>Drop a photo here</strong></div>
+            <div class="upload-hint">PNG or JPG &middot; max 10 MB</div>
+            <input type="file" id="normalPhoto" accept="image/*" style="display:none">
+          </div>
+          <img id="normalPreview" style="display:none; max-width:100%; border-radius:10px; margin-top:14px">
+        </div>
+
+        <div class="amc-extra-section">
+          <button type="button" id="toggleExtraDetails" class="amc-extra-toggle">
+            <i class="ti ti-chevron-right"></i> Additional details <span>(optional — landmark, contact person, GPS)</span>
+          </button>
+          <div class="amc-extra-fields" id="amcExtraFields" style="display:none;">
+            <div class="form-grid">
+              <div><label>Landmark / Place</label><input type="text" id="landmark" placeholder="e.g. Near City Mall"></div>
+              <div><label>Complaint mode</label><select id="complaintMode"><option value="Online" selected>Online</option><option value="Mobile App">Mobile App</option><option value="WhatsApp">WhatsApp</option><option value="In Person">In Person</option></select></div>
+            </div>
+            <div class="form-grid">
+              <div><label>Contact person name</label><input type="text" id="contactPersonName" placeholder="If reporting on someone else's behalf"></div>
+              <div><label>Contact person phone</label><input type="tel" id="contactPersonPhone" inputmode="numeric" pattern="[0-9 +()-]{8,15}" placeholder="Mobile number"></div>
+            </div>
+            <label>Precise location</label>
+            <div class="gps-row">
+              <button type="button" id="useLocationBtn" class="secondary" style="margin-top:0;"><i class="ti ti-current-location"></i> Use my current location</button>
+              <span id="gpsResult" class="gps-result">Not captured</span>
+            </div>
+            <input type="hidden" id="latitude"><input type="hidden" id="longitude">
+          </div>
+        </div>
+
+        <div class="wizard-nav-row"><button type="button" class="secondary" onclick="goToStep(1)">Back</button><button type="button" onclick="goToStep(3)">Review <i class="ti ti-arrow-right"></i></button></div>
+      </div>
+
+      <!-- Step 3: Review -->
+      <div class="wizard-pane" id="pane-3">
+        <h2 style="font-size:16px; margin-bottom:4px;">Review &amp; submit</h2>
+        <p style="color:var(--muted); font-size:12.5px; margin-bottom:16px;">Double-check before we open a ticket.</p>
+        <div class="review-row"><span>Category</span><span id="reviewCategory">—</span></div>
+        <div class="review-row"><span>Problem</span><span id="reviewProblem">—</span></div>
+        <div class="review-row"><span>Location</span><span id="reviewLocation">—</span></div>
+        <div class="review-row"><span>Notes</span><span id="reviewNotes">—</span></div>
+        <div class="review-row" id="reviewLandmarkRow" style="display:none;"><span>Landmark</span><span id="reviewLandmark">—</span></div>
+        <div class="review-row" id="reviewContactRow" style="display:none;"><span>Contact person</span><span id="reviewContact">—</span></div>
+        <div class="review-row"><span>Complaint mode</span><span id="reviewMode">Online</span></div>
+        <div class="review-row" id="reviewGpsRow" style="display:none;"><span>GPS location</span><span id="reviewGps">—</span></div>
+        <div class="wizard-nav-row"><button type="button" class="secondary" onclick="goToStep(2)">Back</button><button type="submit" id="submitBtn"><span class="btn-label"><i class="ti ti-send"></i> Submit ticket</span></button></div>
+        <div id="submitMsg"></div>
+      </div>
+
+      <!-- Step 4: Success -->
+      <div class="wizard-pane" id="pane-4">
+        <div class="success-pane">
+          <div class="check-circle"><i class="ti ti-check"></i></div>
+          <h2 id="successTitle">Ticket opened</h2>
+          <p id="successText">We've logged your report and will route it to the ward team. You'll see updates on My issues.</p>
+          <div class="ticket-id" id="successTicketId" style="font-size:13px; padding:6px 14px;">—</div>
+          <p class="acknowledgement-note"><i class="ti ti-bell"></i> Save this acknowledgement number for status checks, calls, SMS, or re-opening.</p>
+          <div class="success-actions">
+            <a href="my_complaints.html" class="btn"><i class="ti ti-list-check"></i> Track this ticket</a>
+            <button type="button" class="secondary" onclick="resetWizard()">Report another</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <aside class="report-aside">
+      <div class="map-placeholder"><b id="mapWardLabel">Select a ward</b><i class="ti ti-map-pin"></i></div>
+      <div class="tips"><b><i class="ti ti-bulb"></i> Tips for a faster fix</b>
+        <p><i class="ti ti-check"></i> Face the issue straight-on in good light</p>
+        <p><i class="ti ti-check"></i> Name a landmark or cross-street</p>
+        <p><i class="ti ti-check"></i> One issue per ticket keeps routing clear</p>
+      </div>
+    </aside>
+  </form>
+</main>
+<script src="js/site_footer.js"></script><script src="js/site_header.js"></script>
+<script src="js/report.js"></script></body></html>
